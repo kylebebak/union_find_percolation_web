@@ -138,7 +138,7 @@ gui.add(settings, "gridLines").name("grid lines").onChange(redraw);
 gui.add(settings, "picksPerFrame", 1, 5000, 1).name("sites / frame");
 gui.add(settings, "maxFps", 5, 120, 1).name("max fps");
 gui.add(settings, "shape", shapes).onChange(reset);
-gui.add(settings, "rows", 10, 1000, 1).onFinishChange(reset);
+gui.add(settings, "rows", 10, 2000, 1).onFinishChange(reset);
 // Typing a seed means wanting to run it, so that locks it.
 gui.add(settings, "seed").onFinishChange(() => {
   settings.lockSeed = true;

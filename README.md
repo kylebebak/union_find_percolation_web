@@ -7,7 +7,7 @@ It's a TypeScript port of the 2D Processing sketches in [UnionFind_Percolation](
 ![Color scheme, just before percolation](docs/color.png)
 ![Grayscale scheme, just before percolation](docs/grayscale.png)
 
-Live at https://union-find-percolation.foxes-and-rabbits-web.workers.dev
+Live at https://union-find-percolation.kylebebak.workers.dev
 
 ## Colors
 
