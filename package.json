@@ -1,0 +1,23 @@
+{
+  "name": "union-find-percolation-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "typecheck": "tsc",
+    "check": "node scripts/check.ts",
+    "deploy": "npm run build && wrangler deploy",
+    "preview": "npm run build && vite preview"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "playwright": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "wrangler": "^4.177.0"
+  },
+  "dependencies": {
+    "lil-gui": "^0.21.0"
+  }
+}
