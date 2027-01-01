@@ -18,6 +18,8 @@ export class Percolation {
   openCount = 0;
   /** Clusters of open sites (blocked sites aren't counted). */
   clusterCount = 0;
+  /** Size of the largest cluster. */
+  largestSize = 0;
   percolates = false;
 
   constructor(rows: number, cols: number) {
@@ -44,6 +46,7 @@ export class Percolation {
     if (site < this.siteCount - this.cols) this.joinIfOpen(site, site + this.cols);
 
     const root = this.find(site);
+    this.largestSize = Math.max(this.largestSize, this.size[root]);
     if (this.touchesTop[root] && this.touchesBottom[root]) this.percolates = true;
   }
 

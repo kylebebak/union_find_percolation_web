@@ -1,6 +1,7 @@
 import GUI from "lil-gui";
 import { type Scheme, schemes } from "./render/colors.ts";
 import { GridRenderer } from "./render/gridRenderer.ts";
+import { HistoryGraph } from "./render/historyGraph.ts";
 import { formatSeed, parseSeed, randomSeed } from "./sim/rng.ts";
 import { Sim } from "./sim/sim.ts";
 
@@ -15,6 +16,7 @@ interface Settings {
   picksPerFrame: number;
   maxFps: number;
   gridLines: boolean;
+  showGraph: boolean;
   paused: boolean;
   /** Seed of the current run. Every reset draws a new one unless lockSeed is on. */
   seed: string;
@@ -34,6 +36,7 @@ const settings: Settings = {
   ...exampleByName["color, 200 × 200, 20 sites / frame"],
   maxFps: 60,
   gridLines: true,
+  showGraph: false,
   paused: false,
   seed: "",
   lockSeed: false,
@@ -43,7 +46,9 @@ const canvas = document.getElementById("grid") as HTMLCanvasElement;
 const hudEl = document.getElementById("hud") as HTMLElement;
 const statsEl = document.getElementById("stats") as HTMLElement;
 const hintEl = document.getElementById("hint") as HTMLElement;
+const graphCanvas = document.getElementById("graph") as HTMLCanvasElement;
 const renderer = new GridRenderer(canvas);
+const graph = new HistoryGraph(graphCanvas);
 
 let needsDraw = true;
 
@@ -117,6 +122,7 @@ window.addEventListener("keydown", (e) => {
   const target = e.target as HTMLElement;
   if (target.tagName === "INPUT" || target.tagName === "SELECT") return;
   if (e.key === "c") settings.scheme = settings.scheme === "color" ? "grayscale" : "color";
+  else if (e.key === "g") settings.showGraph = !settings.showGraph;
   else if (e.key === " ") settings.paused = !settings.paused;
   else if (e.key === "r") reset();
   else if (e.key === "h") setUiHidden(!uiHidden);
@@ -135,6 +141,7 @@ const redraw = (): void => {
 };
 gui.add(settings, "scheme", schemes).name("colors (c)").onChange(redraw);
 gui.add(settings, "gridLines").name("grid lines").onChange(redraw);
+gui.add(settings, "showGraph").name("graph (g)").onChange(redraw);
 gui.add(settings, "picksPerFrame", 1, 5000, 1).name("sites / frame");
 gui.add(settings, "maxFps", 5, 120, 1).name("max fps");
 gui.add(settings, "shape", shapes).onChange(reset);
@@ -179,16 +186,18 @@ function onAnimationFrame(nowMs: number): void {
   const startMs = performance.now();
   if (running) sim.step(settings.picksPerFrame);
   renderer.draw(sim.perc, settings.scheme, settings.gridLines, window.devicePixelRatio || 1);
+  graphCanvas.style.display = settings.showGraph ? "" : "none";
+  if (settings.showGraph) graph.draw(sim, window.devicePixelRatio || 1);
   needsDraw = false;
   frameCostMs = frameCostMs * 0.9 + (performance.now() - startMs) * 0.1;
   updateStats();
 }
 
 function updateStats(): void {
-  const { rows, cols, openCount, siteCount, clusterCount, percolates } = sim.perc;
+  const { rows, cols, openCount, siteCount, clusterCount, largestSize, percolates } = sim.perc;
   const openPct = ((100 * openCount) / siteCount).toFixed(1);
   const state = percolates ? `percolated at ${openPct}% open` : `${openPct}% open${settings.paused ? "  (paused)" : ""}`;
-  statsEl.textContent = `${state}\n${rows} × ${cols}   ${openCount} open sites   ${clusterCount} clusters`;
+  statsEl.textContent = `${state}\n${rows} × ${cols}   ${openCount} open sites\n${clusterCount} clusters   largest ${largestSize}`;
 }
 
 // Debug handle for headless-browser introspection

@@ -4,8 +4,8 @@ A browser simulation of **2D site percolation**. Sites on a grid start blocked a
 
 It's a TypeScript port of the 2D Processing sketches in [UnionFind_Percolation](https://github.com/kylebebak/UnionFind_Percolation) ([video](https://www.youtube.com/watch?v=hntcMg32I0s)).
 
-![Color scheme, just before percolation](docs/color.png)
-![Grayscale scheme, just before percolation](docs/grayscale.png)
+![Color scheme, close to percolation](docs/color.png)
+![Grayscale scheme with the graphs on, close to percolation](docs/grayscale.png)
 
 Live at https://union-find-percolation.kylebebak.workers.dev
 
@@ -18,6 +18,13 @@ Hue or brightness follows the square root of a cluster's size, relative to the l
 | Blocked | dark gray | dark gray |
 | Connected to the top row | green → cyan | green → cyan |
 | Other open sites | yellow → red → magenta | black → white |
+
+## Graphs
+
+Off by default; press `g` to show them. They share an x axis: the share of sites that are open.
+
+- **Clusters** rises while most new sites are isolated, then falls as they start joining clusters together. Its maximum stays marked.
+- **Largest cluster** creeps up at first, then jumps by more and more as big clusters merge.
 
 ## Running
 
@@ -40,6 +47,7 @@ node scripts/shot.ts --shots=3   # screenshots of the real app in headless Chrom
 | Input | Effect |
 |---|---|
 | `c` | Switch between color and grayscale, even mid-run |
+| `g` | Show or hide the graphs |
 | `space` / `r` | Pause / reset |
 | `h` / `f` | Hide all UI / fullscreen |
 | Panel | Speed, grid size and shape, grid lines, seed |

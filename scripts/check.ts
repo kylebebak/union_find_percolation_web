@@ -24,6 +24,7 @@ function checkAgainstFloodFill(perc: Percolation): void {
   const { rows, cols, siteCount, opened } = perc;
   const seen = new Uint8Array(siteCount);
   let clusterCount = 0;
+  let largestSize = 0;
   let percolates = false;
   for (let start = 0; start < siteCount; start++) {
     if (!opened[start] || seen[start]) continue;
@@ -42,6 +43,7 @@ function checkAgainstFloodFill(perc: Percolation): void {
     }
     const full = cluster.some((site) => site < cols);
     if (full && cluster.some((site) => site >= siteCount - cols)) percolates = true;
+    largestSize = Math.max(largestSize, cluster.length);
     const root = perc.find(start);
     assert.equal(perc.size[root], cluster.length);
     for (const site of cluster) {
@@ -50,6 +52,7 @@ function checkAgainstFloodFill(perc: Percolation): void {
     }
   }
   assert.equal(perc.clusterCount, clusterCount);
+  assert.equal(perc.largestSize, largestSize);
   assert.equal(perc.percolates, percolates);
 }
 
