@@ -1,7 +1,7 @@
 /**
  * Opens the app in headless Chromium, then saves screenshots and logs its state.
  *
- *   node scripts/shot.ts --wait=3000 --shots=3 --out=out/browser --eval="app.applySketch('grayscale')"
+ *   node scripts/shot.ts --wait=3000 --shots=3 --out=out/browser --eval="app.settings.scheme='grayscale'"
  */
 import { mkdirSync } from "node:fs";
 import { chromium } from "playwright";

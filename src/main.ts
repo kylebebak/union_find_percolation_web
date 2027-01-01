@@ -21,22 +21,22 @@ interface Settings {
   lockSeed: boolean;
 }
 
+type Example = Pick<Settings, "scheme" | "shape" | "rows" | "picksPerFrame">;
+
+/** Shown in the panel by name. The app starts with the first one. */
+const exampleByName = {
+  "color, 200 × 200, 20 sites / frame": { scheme: "color", shape: "square", rows: 200, picksPerFrame: 20 },
+  "grayscale, 80 × 80, 10 sites / frame": { scheme: "grayscale", shape: "square", rows: 80, picksPerFrame: 10 },
+  "color, 400 rows, 75 sites / frame": { scheme: "color", shape: "fill window", rows: 400, picksPerFrame: 75 },
+} satisfies Record<string, Example>;
+
 const settings: Settings = {
-  scheme: "color",
-  shape: "fill window",
-  rows: 400,
-  picksPerFrame: 50,
+  ...exampleByName["color, 200 × 200, 20 sites / frame"],
   maxFps: 60,
   gridLines: true,
   paused: false,
   seed: "",
   lockSeed: false,
-};
-
-/** The grid and speed of the two Processing sketches. */
-const sketchPresets: Record<Scheme, Partial<Settings>> = {
-  color: { scheme: "color", shape: "square", rows: 200, picksPerFrame: 150, maxFps: 60 },
-  grayscale: { scheme: "grayscale", shape: "square", rows: 80, picksPerFrame: 3, maxFps: 60 },
 };
 
 const canvas = document.getElementById("grid") as HTMLCanvasElement;
@@ -76,8 +76,8 @@ function reset(): void {
   needsDraw = true;
 }
 
-function applySketch(scheme: Scheme): void {
-  Object.assign(settings, sketchPresets[scheme]);
+function runExample(example: Example): void {
+  Object.assign(settings, example);
   settings.paused = false;
   reset();
   refreshGui();
@@ -148,9 +148,10 @@ gui.add(settings, "seed").onFinishChange(() => {
 gui.add(settings, "lockSeed").name("lock seed (replay)");
 gui.add(settings, "paused").name("paused (space)");
 gui.add({ reset: () => (reset(), refreshGui()) }, "reset").name("reset (r)");
-const sketchFolder = gui.addFolder("Original sketches");
-sketchFolder.add({ run: () => applySketch("color") }, "run").name("color (200 × 200)");
-sketchFolder.add({ run: () => applySketch("grayscale") }, "run").name("grayscale (80 × 80)");
+const examplesFolder = gui.addFolder("Examples");
+for (const [name, example] of Object.entries(exampleByName)) {
+  examplesFolder.add({ run: () => runExample(example) }, "run").name(name);
+}
 
 function refreshGui(): void {
   gui.controllersRecursive().forEach((c) => c.updateDisplay());
@@ -200,7 +201,8 @@ function updateStats(): void {
   },
   settings,
   reset,
-  applySketch,
+  exampleByName,
+  runExample,
 };
 
 requestAnimationFrame(onAnimationFrame);

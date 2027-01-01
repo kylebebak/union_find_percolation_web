@@ -44,7 +44,7 @@ node scripts/shot.ts --shots=3   # screenshots of the real app in headless Chrom
 | `h` / `f` | Hide all UI / fullscreen |
 | Panel | Speed, grid size and shape, grid lines, seed |
 
-- The **Original sketches** buttons use the grid and speed of the Processing versions: 200 × 200 at 150 sites per frame in color, and 80 × 80 at 3 per frame in grayscale.
+- The buttons under **Examples** restart the sim with preset colors, grid and speed. The app starts with the first one: color, 200 × 200, 20 sites per frame.
 - Every reset draws a new random seed. To replay a run, turn on `lock seed` and reset, or type a seed. The grid must be the same size too, and with `fill window` that depends on the window.
 - `sites / frame` counts random picks. As in the original, a pick can land on a site that's already open, so growth slows as the grid fills.
 

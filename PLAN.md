@@ -26,7 +26,7 @@ Not ported: the 3D sketches, and `Percolation_animated_split`, which breaks the 
 
 ## Differences from the original
 
-- The grid fills the window by default, with about 400 rows, and the default speed is 50 sites per frame. The `Original sketches` buttons restore the original values.
+- The default is the 200 × 200 color grid at 20 sites per frame (the original opened 150). The grid can also fill the window.
 - The cluster count covers open sites only. The original also counted each blocked site as a component.
 
 ## Performance
